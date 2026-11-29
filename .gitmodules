@@ -4,7 +4,7 @@
 [submodule "Dependencies/AltSign"]
 	path = Dependencies/AltSign
 	url = https://github.com/daothanhduy305/AltSign.git
-	branch = xcode27-ldid-openssl
+	branch = master
 [submodule "Dependencies/libimobiledevice"]
 	path = Dependencies/libimobiledevice
 	url = https://github.com/rileytestut/libimobiledevice.git
