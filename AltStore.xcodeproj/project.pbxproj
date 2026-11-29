@@ -4080,6 +4080,11 @@
 					"\"$(SRCROOT)/Dependencies/AltSign/Dependencies/libzip/xcode\"",
 				);
 				INFOPLIST_FILE = AltServer/Info.plist;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Wl,-force_load,$(BUILT_PRODUCTS_DIR)/libcorecrypto_static.a",
+					"-Wl,-export_dynamic",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -4134,6 +4139,11 @@
 					"\"$(SRCROOT)/Dependencies/AltSign/Dependencies/libzip/xcode\"",
 				);
 				INFOPLIST_FILE = AltServer/Info.plist;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-Wl,-force_load,$(BUILT_PRODUCTS_DIR)/libcorecrypto_static.a",
+					"-Wl,-export_dynamic",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
