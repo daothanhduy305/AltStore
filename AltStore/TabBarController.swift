@@ -53,6 +53,13 @@ class TabBarController: UITabBarController
         
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
+
+        if self.traitCollection.userInterfaceIdiom == .pad
+        {
+            // iPadOS shows tabs at the top in regular width; compact width keeps the bottom tab bar,
+            // which is also the size class AltStore's screens were designed for.
+            self.traitOverrides.horizontalSizeClass = .compact
+        }
     }
     
     override func viewDidAppear(_ animated: Bool)

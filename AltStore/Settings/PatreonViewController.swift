@@ -248,7 +248,7 @@ private extension PatreonViewController
         }
     }
     
-    @IBAction func signOut(_ sender: UIBarButtonItem)
+    @IBAction func signOut(_ sender: UIButton)
     {
         func signOut()
         {
@@ -279,6 +279,8 @@ private extension PatreonViewController
         #endif
         
         let alertController = UIAlertController(title: NSLocalizedString("Are you sure you want to unlink your Patreon account?", comment: ""), message: message, preferredStyle: .actionSheet)
+        alertController.popoverPresentationController?.sourceView = sender
+        alertController.popoverPresentationController?.sourceRect = sender.bounds
         alertController.addAction(UIAlertAction(title: NSLocalizedString("Unlink Patreon Account", comment: ""), style: .destructive) { _ in signOut() })
         alertController.addAction(.cancel)
         self.present(alertController, animated: true, completion: nil)

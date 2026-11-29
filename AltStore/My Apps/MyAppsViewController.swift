@@ -1409,6 +1409,13 @@ private extension MyAppsViewController
             }
         }))
         
+        self.anchorPopover(of: alertController, to: installedApp)
+
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    func anchorPopover(of alertController: UIAlertController, to installedApp: InstalledApp)
+    {
         var indexPath: IndexPath?
         
         if installedApp.isActive
@@ -1432,8 +1439,6 @@ private extension MyAppsViewController
             alertController.popoverPresentationController?.sourceView = self.collectionView
             alertController.popoverPresentationController?.sourceRect = attributes?.frame ?? .zero
         }
-        
-        self.present(alertController, animated: true, completion: nil)
     }
     
     func backup(_ installedApp: InstalledApp)
@@ -1473,6 +1478,8 @@ private extension MyAppsViewController
             }
         }))
         
+        self.anchorPopover(of: alertController, to: installedApp)
+
         self.present(alertController, animated: true, completion: nil)
     }
     
@@ -1507,6 +1514,8 @@ private extension MyAppsViewController
             }
         }))
         
+        self.anchorPopover(of: alertController, to: installedApp)
+
         self.present(alertController, animated: true, completion: nil)
     }
     

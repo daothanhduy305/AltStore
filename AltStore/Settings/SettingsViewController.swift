@@ -464,7 +464,7 @@ private extension SettingsViewController
         }
     }
     
-    @objc func signOut(_ sender: UIBarButtonItem)
+    @objc func signOut(_ sender: UIButton)
     {
         func signOut()
         {
@@ -482,6 +482,8 @@ private extension SettingsViewController
         }
         
         let alertController = UIAlertController(title: NSLocalizedString("Are you sure you want to sign out?", comment: ""), message: NSLocalizedString("You will no longer be able to install or refresh apps once you sign out.", comment: ""), preferredStyle: .actionSheet)
+        alertController.popoverPresentationController?.sourceView = sender
+        alertController.popoverPresentationController?.sourceRect = sender.bounds
         alertController.addAction(UIAlertAction(title: NSLocalizedString("Sign Out", comment: ""), style: .destructive) { _ in signOut() })
         alertController.addAction(.cancel)
         self.present(alertController, animated: true, completion: nil)
@@ -540,6 +542,11 @@ private extension SettingsViewController
         let alertController = UIAlertController(title: NSLocalizedString("Are you sure you want to clear AltStore's cache?", comment: ""),
                                                 message: NSLocalizedString("This will remove all temporary files as well as backups for uninstalled apps.", comment: ""),
                                                 preferredStyle: .actionSheet)
+        if let indexPath = self.tableView.indexPathForSelectedRow
+        {
+            alertController.popoverPresentationController?.sourceView = self.tableView
+            alertController.popoverPresentationController?.sourceRect = self.tableView.rectForRow(at: indexPath)
+        }
         alertController.addAction(UIAlertAction(title: UIAlertAction.cancel.title, style: UIAlertAction.cancel.style) { [weak self] _ in
             self?.tableView.indexPathForSelectedRow.map { self?.tableView.deselectRow(at: $0, animated: true) }
         })

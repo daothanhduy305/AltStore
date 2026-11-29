@@ -188,18 +188,21 @@ private extension AppCardCollectionViewCell
             // Use .estimated(1) to ensure we don't over-estimate widths, which can cause incorrect layouts for the last group.
             let itemSize = NSCollectionLayoutSize(widthDimension: .estimated(1), heightDimension: .fractionalHeight(1.0))
             let item = NSCollectionLayoutItem(layoutSize: itemSize)
-            
-            if numberOfVisibleScreenshots == 1
+
+            if numberOfVisibleScreenshots <= 1
             {
-                // If there's only one screenshot visible initially, we'll (reluctantly) opt-in to flexible spacing on both sides.
-                // This ensures the items are always centered, but may result in larger spacings between items than we'd prefer.
-                item.edgeSpacing = NSCollectionLayoutEdgeSpacing(leading: .flexible(0), top: nil, trailing: .flexible(0), bottom: nil)
+                // At most one screenshot fits (e.g. wide screenshots on iPad's taller cards), so the item + trailingGroup group below
+                // can't fit and UIKit throws "This group cannot fit even a single item". Page one centered screenshot at a time instead.
+                let group = NSCollectionLayoutGroup.horizontal(layoutSize: itemSize, subitems: [item])
+
+                let layoutSection = NSCollectionLayoutSection(group: group)
+                layoutSection.orthogonalScrollingBehavior = .groupPagingCentered
+                layoutSection.interGroupSpacing = minimumItemSpacing
+                return layoutSection
             }
-            else
-            {
-                // Otherwise, only have flexible spacing on the leading edge, which will be balanced by trailingGroup's flexible trailing spacing.
-                item.edgeSpacing = NSCollectionLayoutEdgeSpacing(leading: .flexible(0), top: nil, trailing: nil, bottom: nil)
-            }
+
+            // Only have flexible spacing on the leading edge, which will be balanced by trailingGroup's flexible trailing spacing.
+            item.edgeSpacing = NSCollectionLayoutEdgeSpacing(leading: .flexible(0), top: nil, trailing: nil, bottom: nil)
             
             let groupItem = NSCollectionLayoutItem(layoutSize: itemSize)
             let trailingGroup = NSCollectionLayoutGroup.horizontal(layoutSize: itemSize, subitems: [groupItem])
