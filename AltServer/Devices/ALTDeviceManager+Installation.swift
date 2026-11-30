@@ -15,7 +15,7 @@ import OSLog
 let altstoreSourceURL = URL(string: "https://f000.backblazeb2.com/file/altstore-staging/apps-staging.json")!
 #else
 // Custom universal (iPhone + iPad) build, published by ~/Code/altstore-build/build-ipa.sh --publish.
-let altstoreSourceURL = URL(string: "https://anisette.duydao.dev/altstore/apps.json")!
+let altstoreSourceURL = URL(string: "https://s3.ebolo.net/altstore/apps.json")!
 #endif
 
 #if BETA
